@@ -1,0 +1,97 @@
+{
+  "_설명": "빈 틀. <…> 자리를 채워 운영 저장소 루트의 .claude/harness.config.json 으로 둔다. 칸의 뜻은 README 「설정 칸」 표. 쓰지 않는 칸은 지우지 말고 빈 값으로 둔다",
+  "project": {
+    "name": "<프로젝트 이름, 훅 안내문과 커맨드에 나온다>",
+    "keyword": "<첫 멘트에 넣을 낱말, 보통 프로젝트 이름과 같다>"
+  },
+  "paths": {
+    "harness_dir": "harness/<프로젝트 폴더>",
+    "raw_dir": "records/<프로젝트 폴더>",
+    "rules": "harness/<프로젝트 폴더>/rules.md",
+    "board": "harness/<프로젝트 폴더>/BOARD.md",
+    "handoff": "harness/<프로젝트 폴더>/HANDOFF.md",
+    "session_doc": "harness/<프로젝트 폴더>/세션운영.md",
+    "measure_doc": "",
+    "board_archive": "harness/<프로젝트 폴더>/archive/BOARD_보관.md"
+  },
+  "team_repo": {
+    "name": "<팀 레포 폴더 이름, 경로에 이 이름이 보이면 관문이 어느 세션에서든 걸린다>",
+    "candidates": ["~/<기기 1의 clone 경로>", "~/<기기 2의 clone 경로>"],
+    "env": "PROJECT_REPO",
+    "my_dirs": []
+  },
+  "gitlab": {
+    "host": "<GitLab 호스트, 예 gitlab.example.com>",
+    "project_path": "<그룹/프로젝트>",
+    "me": "<내 GitLab 사용자 이름>",
+    "default_reviewer": "<기본 리뷰어 사용자 이름, 없으면 빈 값>"
+  },
+  "jira": {
+    "site": "https://<사이트>.atlassian.net",
+    "project_key": "<프로젝트 키>",
+    "email": "<Jira 로그인 이메일>",
+    "token_file": "~/.<프로젝트>-jira-token",
+    "token_env": "JIRA_API_TOKEN",
+    "board_id": 0,
+    "sprint_field": "customfield_10020",
+    "transitions": {"todo": "<id>", "doing": "<id>", "done": "<id>"}
+  },
+  "sessions": {
+    "tags": ["배분", "감시", "리뷰", "<기능 영역 태그>", "인프라"],
+    "commands": ["출근", "퇴근"],
+    "dispatch_tag": "배분",
+    "watch_tag": "감시",
+    "review_tag": "리뷰",
+    "review_title": "[리뷰]",
+    "feature_tag": "<기능 영역 태그, 예 프론트>",
+    "infra_tag": "인프라",
+    "max_live": 3,
+    "model": "<세션 모델과 추론 수준>",
+    "feature_worktree": "<레포 이름>-wtf<번호>",
+    "infra_worktree": "<레포 이름>-wti<번호>",
+    "review_worktree": "<레포 이름>-rv<스택 첫 MR>"
+  },
+  "board": {
+    "dispatch_heading": "배분",
+    "review_heading": "리뷰 세션",
+    "infra_heading": "인프라",
+    "feature_heading": "<기능 영역 태그> 기능",
+    "feature_row": "F",
+    "infra_row": "I",
+    "measure_marker": "**열린 측정**"
+  },
+  "state": {
+    "sweep": "~/.<프로젝트>-sweep.json",
+    "review_queue": "~/.<프로젝트>-review-queue.json",
+    "session_markers": "~/.claude/<프로젝트>-sessions"
+  },
+  "loop": {
+    "watch": "30m",
+    "review": "10m"
+  },
+  "review": {
+    "summary_prefix": "리뷰 정리"
+  },
+  "record": {
+    "since": 0,
+    "pass_words": ["잴 것 없음", "못 잼"]
+  },
+  "context": {
+    "parts": 3,
+    "chunk": 9000
+  },
+  "gate": {
+    "deploy_tools": [],
+    "extra_shell_rules": [
+      ["\\bjira\\.py\\s+new\\b", "관문 3", "Jira 이슈 생성(팀에 보인다)"]
+    ],
+    "build_dirs": [".next", "coverage"],
+    "mcp_write": "(createJiraIssue|createIssueLink|createConfluencePage|notion-(create|delete|move)[\\w-]*)$"
+  },
+  "sync": {
+    "push_paths": ["harness/<프로젝트 폴더>", "records/<프로젝트 폴더>"],
+    "branch": "main",
+    "log_file": ""
+  },
+  "timezone": "+09:00"
+}
